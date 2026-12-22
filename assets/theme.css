@@ -1,0 +1,155 @@
+/* SYNC Daily — one shared theme for every page.
+   Colours are sampled from the real SYNC TECH logo: teal-green on black.
+   Future pages/posts: link this file, do not copy styles inline.
+   From blog/:  <link rel="stylesheet" href="../assets/theme.css">
+   From root:   <link rel="stylesheet" href="assets/theme.css"> */
+
+:root{
+  --bg:#041613;
+  --bg-soft:#07211c;
+  --panel:#0a2620;
+  --panel-2:#0d2f28;
+  --text:#eef8f4;
+  --muted:#aac6bd;
+  --teal:#1fe0b8;        /* logo teal-green */
+  --teal-strong:#0bbf9a;
+  --teal-soft:#5eead4;
+  --link:#5eead4;
+  --line:#1b4037;
+  --shadow:0 18px 45px rgba(0,0,0,.28);
+  --radius:18px;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#f2f8f5;
+  --bg-soft:#e7f2ed;
+  --panel:#ffffff;
+  --panel-2:#f7fbf9;
+  --text:#0b2420;
+  --muted:#47635c;
+  --teal:#0a8a6e;
+  --teal-strong:#067a5f;
+  --teal-soft:#0a8a6e;
+  --link:#067a5f;
+  --line:#cfe3da;
+  --shadow:0 14px 36px rgba(6,60,48,.10);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  background:
+    radial-gradient(900px 480px at 85% -10%,color-mix(in srgb,var(--teal) 14%,transparent),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:var(--link);text-underline-offset:3px}
+a:hover{color:var(--teal)}
+::selection{background:var(--teal);color:#03211a}
+
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+
+/* Header / nav */
+header{
+  position:sticky;top:0;z-index:10;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--text);font-weight:900;letter-spacing:.04em}
+.logo img{height:50px;width:auto;max-width:230px;background:#000;border-radius:10px;padding:4px 8px;object-fit:contain}
+.nav nav{margin-left:auto;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+.nav nav a{text-decoration:none;color:var(--text);font-weight:600}
+.nav nav a:hover{color:var(--teal)}
+
+/* Buttons */
+button,.btn{
+  cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);
+  border-radius:999px;padding:9px 16px;text-decoration:none;display:inline-block;
+  font:inherit;font-weight:700;line-height:1.3;
+  transition:transform .15s ease,background .15s ease,border-color .15s ease;
+}
+button:hover,.btn:hover{border-color:var(--teal-strong);transform:translateY(-1px)}
+.btn{margin:8px 8px 0 0;padding:13px 22px}
+.btn.primary,.btn:not(.ghost):not(.plain){background:var(--teal);border-color:var(--teal);color:#03211a}
+[data-theme="light"] .btn.primary,[data-theme="light"] .btn:not(.ghost):not(.plain){color:#ffffff}
+.btn.ghost{background:transparent;color:var(--text)}
+#themeBtn{background:transparent;padding:8px 14px}
+
+/* Type */
+.hero{padding:68px 0 44px}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.04;margin:.3em 0;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.2;margin:1.4em 0 .5em}
+h3{line-height:1.3}
+.lead{font-size:1.18rem;color:var(--muted);max-width:760px}
+.muted{color:var(--muted)}
+.date{color:var(--teal);font-weight:700}
+section{padding:26px 0}
+
+/* Blog article */
+.article{max-width:760px;margin:auto;padding:48px 0}
+.article h1{font-size:clamp(2rem,5vw,3.4rem)}
+.article p,.article li{font-size:1.06rem}
+.article ul{padding-left:1.25em}
+
+/* Cards / grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin:24px 0 52px}
+.card{
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  box-shadow:var(--shadow);
+}
+.card h3{margin-top:0}
+.card p{color:var(--muted)}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;
+  border:1px solid var(--teal-strong);color:var(--teal-soft);
+  border-radius:999px;padding:2px 11px;margin-bottom:10px;
+}
+[data-theme="light"] .tag{color:var(--teal-strong)}
+.stat{font-size:2rem;font-weight:900;color:var(--teal)}
+
+/* CRM demo */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:180px}
+.deal{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;cursor:pointer}
+.deal:hover{border-color:var(--teal-strong)}
+.deal b{display:block}
+input,select,textarea{
+  padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);width:100%;font:inherit;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal-strong);outline-offset:1px}
+input[type="checkbox"]{width:auto;accent-color:var(--teal-strong)}
+label{display:block;margin:8px 0}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:34px 0 42px;margin-top:48px;color:var(--muted)}
+footer img{height:44px;width:auto;max-width:220px;background:#000;border-radius:10px;padding:4px 8px;margin-bottom:12px;object-fit:contain}
+
+/* Small screens — keep it comfortable on a phone */
+@media(max-width:680px){
+  .wrap{padding:0 16px}
+  .nav{gap:10px}
+  .nav nav{margin-left:0;width:100%;gap:8px 14px;font-size:.95rem}
+  .logo img{height:42px;max-width:190px}
+  .hero{padding:42px 0 30px}
+  .article{padding:32px 0}
+  .btn{display:block;text-align:center;margin:10px 0 0}
+  .card{padding:18px}
+  section{padding:18px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  button,.btn{transition:none}
+}

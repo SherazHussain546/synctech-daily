@@ -12,35 +12,14 @@
 <meta property="og:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
 <meta name="twitter:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"SYNC Daily","url":"https://sherazhussain546.github.io/synctech-daily/","publisher":{"@type":"Organization","name":"SYNC TECH Solutions","logo":"https://sherazhussain546.github.io/synctech-daily/assets/logo.svg","url":"https://www.synctech.ie","slogan":"High-Impact Technology Solutions That Respect Your Budget","address":{"@type":"PostalAddress","addressLocality":"Dublin","addressCountry":"IE"}}}</script>
-<style>
-:root{--bg:#050807;--panel:#0b120e;--text:#eef7f0;--muted:#a7b8ab;--green:#22c55e;--green2:#86efac;--line:#1d2b21}
-[data-theme=light]{--bg:#f4f8f5;--panel:#fff;--text:#0a1710;--muted:#43564a;--line:#d7e5da}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-a{color:var(--green2)}[data-theme=light] a{color:#15803d}
-.wrap{max-width:1080px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
-.nav{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}.logo{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--text);font-weight:900;letter-spacing:.04em}
-.logo img{height:52px;width:auto;max-width:240px;background:#000;border-radius:8px;padding:4px 8px;object-fit:contain}footer img{height:44px;width:auto;max-width:220px;background:#000;border-radius:8px;padding:4px 8px;margin-bottom:10px}
-.nav nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center}.nav nav a{text-decoration:none;color:var(--text)}
-button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 14px}
-.hero{padding:72px 0 48px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
-h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;margin:.3em 0}h2{font-size:clamp(1.6rem,3vw,2.3rem)} .lead{font-size:1.2rem;color:var(--muted);max-width:760px}
-.btn{display:inline-block;background:var(--green);color:#04140a!important;font-weight:800;padding:13px 20px;border-radius:999px;text-decoration:none;margin:8px 8px 0 0}
-.btn.ghost{background:transparent;color:var(--text)!important;border:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0 56px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{margin-top:0}.card p{color:var(--muted)}
-section{padding:28px 0}footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted)}
-@media(max-width:640px){.nav nav{margin-left:0}.hero{padding-top:44px}}
-</style>
-<script>const t=localStorage.getItem('sync-theme');if(t)document.documentElement.dataset.theme=t;
-function toggleTheme(){const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';localStorage.setItem('sync-theme',d.dataset.theme);document.getElementById('themeBtn').textContent=d.dataset.theme==='dark'?'☀ Light':'☾ Dark';}
-addEventListener('DOMContentLoaded',()=>{document.getElementById('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀ Light':'☾ Dark';});</script>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/theme.js"></script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="./"><img src="assets/logo.svg" alt="SYNC TECH Solutions logo"><span><small style="color:var(--green)">SYNC DAILY</small></span></a>
+<a class="logo" href="./"><img src="assets/logo.svg" alt="SYNC TECH Solutions logo"><span><small class="date">SYNC DAILY</small></span></a>
 <nav><a href="./">Home</a><a href="blog/">Blog</a><a href="crm/">CRM</a><a href="work/">Our Work</a><a href="https://www.synctech.ie">synctech.ie</a><a href="https://sherazhussain546.github.io/">Portfolio</a><button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark and light mode">☀ Light</button></nav>
 </div></header>
 <main class="wrap">
@@ -70,7 +49,7 @@ addEventListener('DOMContentLoaded',()=>{document.getElementById('themeBtn').tex
 </div></section>
 
 <section class="card"><h2>See it working</h2>
-<p style="color:var(--muted)">Try our restaurant QR menu demo — visual dishes, reviews, ordering and call-the-waiter from the table.</p>
+<p class="muted">Try our restaurant QR menu demo — visual dishes, reviews, ordering and call-the-waiter from the table.</p>
 <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Open the Scan &amp; Supper demo →</a>
 </section>
 <section class="wrap"><h2>Live demos</h2><div class="grid"><div class="card"><h3>SYNC CRM</h3><p>Pipeline, contacts and tasks for Irish small businesses.</p><a href="crm/">Try the CRM demo</a></div><div class="card"><h3>Scan &amp; Supper</h3><p>QR menus, ordering and call-waiter for restaurants.</p><a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">View demo</a></div><div class="card"><h3>Our Work</h3><p>Barber, café, AI and FinTech builds, live and clickable.</p><a href="work/">See all work</a></div></div></section></main>
