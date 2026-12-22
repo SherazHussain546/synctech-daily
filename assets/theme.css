@@ -154,24 +154,3 @@ footer img{height:44px;width:auto;max-width:220px;background:#000;border-radius:
   button,.btn{transition:none}
 }
 
-/* EU ID verifier demo */
-.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:24px 0}
-.device{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);text-align:center}
-.device h3{margin-top:0}
-.qrbox{background:#fff;border-radius:16px;padding:14px;width:230px;height:230px;margin:14px auto;display:grid;place-items:center}
-.qrbox canvas{width:202px;height:202px;image-rendering:pixelated}
-.code{font-family:ui-monospace,Menlo,monospace;font-size:1.25rem;font-weight:800;letter-spacing:.18em;color:var(--teal)}
-.count{font-weight:800}
-.status{border-radius:14px;padding:14px;margin:14px 0;font-weight:800;border:1px solid var(--line);background:var(--bg-soft)}
-.status.green{background:#0bbf9a;color:#03211a;border-color:#0bbf9a;font-size:1.2rem}
-.status.red{background:#7f1d1d;color:#fff;border-color:#ef4444}
-.checks{text-align:left;list-style:none;padding:0;margin:14px 0}
-.checks li{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--muted)}
-.checks li.done{color:var(--text)}
-.checks li.done::before{content:"✓ ";color:var(--teal);font-weight:900}
-.checks li.wait::before{content:"○ "}
-.phone{max-width:340px;margin:auto;border:2px solid var(--line);border-radius:34px;padding:20px;background:var(--bg-soft)}
-.face{font-size:3rem;line-height:1}
-.audit{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;text-align:left;white-space:pre-wrap;word-break:break-word}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.tabs button.active{background:var(--teal);color:#03211a;border-color:var(--teal)}
