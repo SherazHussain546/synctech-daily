@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study: My NCI Web3 Campus — campus payments and digital credentials | SYNC Daily</title><meta name="description" content="How SYNC TECH Solutions built My NCI Web3 Campus: a token-gated DApp with an ERC-20 campus coin pegged to the euro and ERC-721 digital credentials, using Solidity, Hardhat, OpenZeppelin, Ethers.js and IPFS.">
+<link rel="canonical" href="https://sherazhussain546.github.io/synctech-daily/blog/2026-12-25-my-nci-web3-campus-case-study.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Case study: My NCI Web3 Campus — campus payments and digital credentials | SYNC Daily">
+<meta property="og:description" content="How SYNC TECH Solutions built My NCI Web3 Campus: a token-gated DApp with an ERC-20 campus coin pegged to the euro and ERC-721 digital credentials, using Solidity, Hardhat, OpenZeppelin, Ethers.js and IPFS."><meta property="og:url" content="https://sherazhussain546.github.io/synctech-daily/blog/2026-12-25-my-nci-web3-campus-case-study.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<meta name="twitter:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Case study: My NCI Web3 Campus — campus payments and digital credentials","datePublished":"2026-12-25","author":{"@type":"Organization","name":"SYNC TECH Solutions"},"publisher":{"@type":"Organization","name":"SYNC TECH Solutions","logo":"https://sherazhussain546.github.io/synctech-daily/assets/logo.svg","url":"https://www.synctech.ie"},"mainEntityOfPage":"https://sherazhussain546.github.io/synctech-daily/blog/2026-12-25-my-nci-web3-campus-case-study.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is My NCI Web3 Campus?","acceptedAnswer":{"@type":"Answer","text":"A working DApp concept combining token-gated access, an ERC-20 campus coin pegged to the euro, and ERC-721 digital credentials."}},{"@type":"Question","name":"Can SYNC TECH build payments or credential features for a business in Ireland?","acceptedAnswer":{"@type":"Answer","text":"Yes. SYNC TECH Solutions in Dublin builds payment flows, loyalty and credential features, starting with a small working demo before any larger rollout."}}]}</script>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js"></script><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><span><small class="date">SYNC DAILY</small></span></a>
+<nav><a href="../">Home</a><a href="./">Blog</a><a href="../crm/">CRM</a><a href="../work/">Our Work</a><a href="https://www.synctech.ie">synctech.ie</a><button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark and light mode">☀ Light</button></nav>
+</div></header>
+<main class="wrap"><article class="article">
+<p class="eyebrow">25 December 2026 · Case Study · FinTech · Web3 · Dublin</p>
+<h1>Case study: My NCI Web3 Campus — campus payments and digital credentials</h1>
+<p class="lead">Merry Christmas from Dublin. Today's SYNC Daily is a case study rather than a sales pitch: a working build that puts two ideas businesses keep asking about — paying with a token, and proving a credential without emailing a PDF around — into one place you can actually open and try.</p>
+<p><a href="https://localcollege.netlify.app/">Open the live My NCI Web3 Campus demo →</a></p>
+
+<h2>The problem</h2>
+<p>Campus and community organisations run on small payments and paper proof. Someone pays for a service, someone else checks a certificate, and both sides rely on screenshots, spreadsheets and trust. Screenshots can be copied. Spreadsheets go out of date. And a credential that lives only as a file is hard for a third party to verify quickly.</p>
+<p>We wanted to test a cleaner pattern: access gated by a token, a campus coin with a clear euro value, and credentials issued as unique digital records that can be checked rather than forwarded.</p>
+
+<h2>What we built</h2>
+<ul>
+<li><strong>Token-gated access</strong> — parts of the campus experience open only to holders, so membership is checked by the system instead of by hand.</li>
+<li><strong>NCICoin, an ERC-20 campus coin pegged to the euro</strong> — a familiar, stable value for small campus payments, rather than a volatile price nobody can budget around.</li>
+<li><strong>ERC-721 digital credentials</strong> — each credential is a unique record, suited to degree-style credentials where no two should be interchangeable.</li>
+<li><strong>A live, clickable demo</strong> — not slides. The build is published so anyone can see the shape of the product: <a href="https://localcollege.netlify.app/">localcollege.netlify.app</a>.</li>
+</ul>
+<p>To be clear about what this is: it is a concept build and case study, labelled honestly like everything on our <a href="../work/">Our Work page</a>. We do not dress demos up as client results, and there are no invented user numbers in this post.</p>
+
+<h2>The stack, and why</h2>
+<p>The contracts are written in <strong>Solidity</strong> and developed with <strong>Hardhat</strong>, using <strong>OpenZeppelin</strong> libraries for the token standards — when money or credentials are involved, battle-tested building blocks beat clever custom code. <strong>Ethers.js</strong> connects the web front end to the contracts, and <strong>IPFS</strong> handles decentralised storage for credential material, so the record does not depend on one server staying online.</p>
+<p>That same discipline applies to ordinary business work. Whether it is a Stripe checkout, a loyalty scheme or a booking system, the pattern is the same: use proven components, keep the value clear to the customer, and make verification easy. It is also why our <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper restaurant demo</a> and our <a href="../crm/">SYNC CRM demo</a> are live and clickable rather than described.</p>
+
+<h2>What it proved</h2>
+<p>Three things. First, token-gated access and credential checks can feel like a normal web product, not a science project. Second, pegging a campus coin to the euro keeps the conversation grounded — people understand what they are spending. Third, unique ERC-721 records are a natural fit for credentials, because each one needs its own identity and history.</p>
+<p>It also sharpened how we scope FinTech work for clients in Dublin and across Ireland: start with one payment or verification flow, prove it with a small working demo, then decide together whether a wider rollout earns its cost.</p>
+
+<h2>What we would do next</h2>
+<ul>
+<li>Wallet onboarding that a non-technical person can finish without help.</li>
+<li>Clearer issuer controls: who can issue, revoke or reissue a credential, with an audit trail.</li>
+<li>Accessibility and mobile polish, because a credential check often happens on a phone, at a door, in a queue.</li>
+<li>A plain-English privacy review before any real personal data touches the system — the same thinking behind our earlier post on <a href="2026-12-22-eu-digital-identity-wallet-what-irish-businesses-should-prepare.html">what Irish businesses should prepare for the EU Digital Identity Wallet</a>.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Is this a live client system?</h3>
+<p>No. It is a working concept build and case study. We label demos as demos, and we would rather show you something real than claim results we cannot evidence.</p>
+<h3>Does a business need blockchain for payments or loyalty?</h3>
+<p>Often, no — a well-built conventional system is cheaper and simpler. Blockchain earns its place when several parties need to verify the same record without trusting one database, as with portable credentials.</p>
+<h3>Can SYNC TECH build something like this for us?</h3>
+<p>Yes. <a href="https://www.synctech.ie">SYNC TECH Solutions</a> in Dublin builds FinTech features, payment flows, loyalty and credential tools for businesses in Ireland and further afield — elite tech, accessible price, and a demo you can click before you commit.</p>
+
+<p>Tomorrow's case study continues the rotation through our builds. In the meantime, browse <a href="../work/">our live work</a> or start at <a href="https://www.synctech.ie">synctech.ie</a>.</p>
+<p><a href="./">← Back to SYNC Daily</a></p></article></main>
+<footer><div class="wrap"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><br>SYNC TECH Solutions · Dublin, Ireland · <a href="https://www.synctech.ie">www.synctech.ie</a><br>High-Impact Technology Solutions That Respect Your Budget.</div><p><a href="https://www.synctech.ie">SYNC TECH Solutions</a> · <a href="../crm/">CRM demo</a> · <a href="../work/">Our Work</a> · <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper</a></p></footer>
+</body></html>
