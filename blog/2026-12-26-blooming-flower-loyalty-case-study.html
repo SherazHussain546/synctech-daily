@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study: Blooming Flower — loyalty Roses and NFT discount tiers for a florist | SYNC Daily</title><meta name="description" content="How SYNC TECH Solutions built Blooming Flower for El's Flowers &amp; Gifts: an ERC-20 RoseToken loyalty scheme with ERC-721 NFT discount tiers, using Solidity, Hardhat, OpenZeppelin, Ethers.js, IPFS and Sepolia.">
+<link rel="canonical" href="https://sherazhussain546.github.io/synctech-daily/blog/2026-12-26-blooming-flower-loyalty-case-study.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Case study: Blooming Flower — loyalty Roses and NFT discount tiers for a florist | SYNC Daily">
+<meta property="og:description" content="A florist loyalty scheme you can open and try: earn Roses on every order, grow through NFT tiers from Daisy to Orchid, and see the discount before you buy."><meta property="og:url" content="https://sherazhussain546.github.io/synctech-daily/blog/2026-12-26-blooming-flower-loyalty-case-study.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<meta name="twitter:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Case study: Blooming Flower — loyalty Roses and NFT discount tiers for a florist","datePublished":"2026-12-26","author":{"@type":"Organization","name":"SYNC TECH Solutions"},"publisher":{"@type":"Organization","name":"SYNC TECH Solutions","logo":"https://sherazhussain546.github.io/synctech-daily/assets/logo.svg","url":"https://www.synctech.ie"},"mainEntityOfPage":"https://sherazhussain546.github.io/synctech-daily/blog/2026-12-26-blooming-flower-loyalty-case-study.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Blooming Flower?","acceptedAnswer":{"@type":"Answer","text":"A working florist loyalty and payment DApp concept for El's Flowers & Gifts: customers earn ERC-20 Roses on orders and grow through ERC-721 NFT discount tiers from Daisy to Orchid."}},{"@type":"Question","name":"Does a small shop in Ireland need blockchain for loyalty?","acceptedAnswer":{"@type":"Answer","text":"Often no. A conventional points scheme inside a website or till system is simpler. Token-based loyalty earns its place when rewards need to be portable, verifiable, or shared across partners."}},{"@type":"Question","name":"Can SYNC TECH build loyalty or payments for a retail business?","acceptedAnswer":{"@type":"Answer","text":"Yes. SYNC TECH Solutions in Dublin builds loyalty, checkout and payment features for retail and hospitality businesses, starting with a small clickable demo before any larger rollout."}}]}</script>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js"></script><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><span><small class="date">SYNC DAILY</small></span></a>
+<nav><a href="../">Home</a><a href="./">Blog</a><a href="../crm/">CRM</a><a href="../work/">Our Work</a><a href="https://www.synctech.ie">synctech.ie</a><button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark and light mode">☀ Light</button></nav>
+</div></header>
+<main class="wrap"><article class="article">
+<p class="eyebrow">26 December 2026 · Case Study · Retail Tech · Loyalty · Ireland</p>
+<h1>Case study: Blooming Flower — loyalty Roses and NFT discount tiers for a florist</h1>
+<p class="lead">Boxing Day is a quiet one in most shops, so today's SYNC Daily is another honest case study: a florist loyalty scheme where the reward is not a paper stamp card in a drawer, but Roses a customer can actually see building up in their wallet.</p>
+<p><a href="https://florist-sheraz.netlify.app/">Open the live Blooming Flower demo →</a></p>
+
+<h2>The problem</h2>
+<p>Small retailers live on repeat customers, and loyalty is usually where the system lets them down. Stamp cards get lost. Points sit in one till that nobody can check from home. A regular who orders flowers every month for family abroad has no visible reason to come back to the same shop instead of whichever site Google shows first.</p>
+<p>We wanted to test the opposite: a reward the customer can see, a tier they can grow into, and a discount that is clear before they pay — not a surprise at the counter.</p>
+
+<h2>What we built</h2>
+<p>Blooming Flower is a retail Web3 loyalty and payment DApp built around El's Flowers &amp; Gifts in County Offaly. The shape of it is simple on purpose:</p>
+<ul>
+<li><strong>Roses, an ERC-20 loyalty token</strong> — customers earn 1 Rose for every €25 spent. The demo shows the balance, lifetime earned, and current discount side by side, so there is no guessing what a point is worth.</li>
+<li><strong>NFT discount tiers, from Daisy to Orchid</strong> — lifetime Roses drive the tier, issued as ERC-721 tokens. Each tier is a unique record in the customer's wallet, not a row in a spreadsheet only the shop can see.</li>
+<li><strong>Rewards minted at the till moment</strong> — the demo storefront calls <code>rewardPurchase</code> after payment, so Roses are minted straight to the customer's wallet as part of the order, not reconciled later.</li>
+<li><strong>A live, clickable storefront</strong> — seasonal shop, wallet connection, and the loyalty view in one place: <a href="https://florist-sheraz.netlify.app/">florist-sheraz.netlify.app</a>.</li>
+</ul>
+<p>Honest labelling, as always on <a href="../work/">our Our Work page</a>: this is a working concept build on a test network, not a claim about sales. There are no invented customer numbers in this post, because we would rather show you the build than dress it up.</p>
+
+<h2>The stack, and why</h2>
+<p>The contracts are written in <strong>Solidity 0.8.24</strong>, developed with <strong>Hardhat</strong> and <strong>OpenZeppelin v5</strong> libraries for the ERC-20 and ERC-721 standards. When a token represents money off, proven building blocks matter more than clever custom code. <strong>Ethers.js v6</strong> connects the shop front end to the contracts, <strong>IPFS</strong> stores the tier artwork and metadata off a single server, and the build runs on <strong>Sepolia</strong>, Ethereum's test network, so the whole flow can be tried safely before real value is involved.</p>
+<p>It pairs naturally with the pattern in yesterday's <a href="2026-12-25-my-nci-web3-campus-case-study.html">My NCI Web3 Campus case study</a>: a fungible token for the everyday balance, a unique token for status or credentials. And the same thinking shows up in our ordinary retail work — the <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper restaurant demo</a> has a loyalty tier for regulars, and our <a href="../crm/">SYNC CRM demo</a> keeps the customer record behind it tidy.</p>
+
+<h2>What it proved</h2>
+<p>Three things we now use when scoping loyalty work for shops in Dublin and across Ireland. First, the reward has to be visible: a balance and a next tier a customer can check on their phone beats a promise. Second, tiers work when they are earned by lifetime behaviour, not by one big order — Daisy to Orchid gives a regular somewhere to grow. Third, minting at the moment of payment removes the admin argument later; the record and the receipt agree.</p>
+<p>It also proved the limit. If a single shop just wants points at its own till, a conventional scheme inside the website is cheaper and simpler, and we will say so. Token loyalty earns its cost when rewards need to travel — across partners, locations, or into a customer's own wallet as something they verifiably hold.</p>
+
+<h2>What we would do next</h2>
+<ul>
+<li>Wallet onboarding a non-technical customer can finish at the counter, ideally with the reward claimable by QR code and no seed phrase in sight.</li>
+<li>Clear shop-side controls: who can mint, adjust or expire Roses, with an audit trail the owner can read.</li>
+<li>A plain-English terms page — what a Rose is worth, when tiers change, and what happens if the scheme ends — because loyalty only works if customers trust it.</li>
+<li>Connect the reward to the order record in a CRM, so the shop can thank its Orchids before they drift away.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Is Blooming Flower a live trading system?</h3>
+<p>No. It is a working concept build on the Sepolia test network with a live demo storefront. We label demos as demos, and any real rollout would start with a small pilot and proper terms.</p>
+<h3>Does my shop need blockchain for loyalty?</h3>
+<p>Often, no — a well-built points scheme in your website or till is simpler. Blockchain helps when several parties need to verify the same reward, or when customers should hold their status themselves, as with the NFT tiers here.</p>
+<h3>Can SYNC TECH build loyalty or payments for us?</h3>
+<p>Yes. <a href="https://www.synctech.ie">SYNC TECH Solutions</a> in Dublin builds websites, e-commerce, loyalty and payment features for retail and hospitality businesses in Ireland and further afield — elite tech, accessible price, and a demo you can click before you commit.</p>
+
+<p>Tomorrow's case study continues the rotation through our builds. In the meantime, browse <a href="../work/">our live work</a> or start at <a href="https://www.synctech.ie">synctech.ie</a>.</p>
+<p><a href="./">← Back to SYNC Daily</a></p></article></main>
+<footer><div class="wrap"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><br>SYNC TECH Solutions · Dublin, Ireland · <a href="https://www.synctech.ie">www.synctech.ie</a><br>High-Impact Technology Solutions That Respect Your Budget.</div><p><a href="https://www.synctech.ie">SYNC TECH Solutions</a> · <a href="../crm/">CRM demo</a> · <a href="../work/">Our Work</a> · <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper</a></p></footer>
+</body></html>
