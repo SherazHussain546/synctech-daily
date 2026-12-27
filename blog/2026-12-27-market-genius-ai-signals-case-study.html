@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study: Market Genius — AI buy, sell or hold signals with the reasoning attached | SYNC Daily</title><meta name="description" content="How SYNC TECH Solutions built Market Genius: an AI-powered stock and crypto signal platform with Next.js, TypeScript, Google Genkit, Firebase push alerts, Alpha Vantage and Crypto.com data.">
+<link rel="canonical" href="https://sherazhussain546.github.io/synctech-daily/blog/2026-12-27-market-genius-ai-signals-case-study.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Case study: Market Genius — AI buy, sell or hold signals with the reasoning attached | SYNC Daily">
+<meta property="og:description" content="A signal on its own is just an opinion with good formatting. Market Genius pairs every buy, sell or hold call with an AI summary, a confidence score and a push alert.">
+<meta property="og:url" content="https://sherazhussain546.github.io/synctech-daily/blog/2026-12-27-market-genius-ai-signals-case-study.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<meta name="twitter:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Case study: Market Genius — AI buy, sell or hold signals with the reasoning attached","datePublished":"2026-12-27","author":{"@type":"Organization","name":"SYNC TECH Solutions"},"publisher":{"@type":"Organization","name":"SYNC TECH Solutions","logo":"https://sherazhussain546.github.io/synctech-daily/assets/logo.svg","url":"https://www.synctech.ie"},"mainEntityOfPage":"https://sherazhussain546.github.io/synctech-daily/blog/2026-12-27-market-genius-ai-signals-case-study.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Market Genius?","acceptedAnswer":{"@type":"Answer","text":"An AI-powered financial signal platform for stocks and cryptocurrencies. It generates buy, sell or hold signals with AI-written summaries and a confidence score, using market data APIs and Google Genkit."}},{"@type":"Question","name":"Is Market Genius financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is a software build that surfaces data and AI analysis. Signals are not personalised financial advice, and any business offering investment advice in Ireland needs the right authorisation."}},{"@type":"Question","name":"Can SYNC TECH build an AI dashboard for a FinTech business in Ireland?","acceptedAnswer":{"@type":"Answer","text":"Yes. SYNC TECH Solutions in Dublin builds AI dashboards, data integrations and alert systems for FinTech and other businesses, starting with a clickable demo."}}]}</script>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js"></script><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><span><small class="date">SYNC DAILY</small></span></a>
+<nav><a href="../">Home</a><a href="./">Blog</a><a href="../crm/">CRM</a><a href="../work/">Our Work</a><a href="https://www.synctech.ie">synctech.ie</a><button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark and light mode">☀ Light</button></nav>
+</div></header>
+<main class="wrap"><article class="article">
+<p class="eyebrow">27 December 2026 · Case Study · FinTech · AI Automation · Ireland</p>
+<h1>Case study: Market Genius — AI buy, sell or hold signals with the reasoning attached</h1>
+<p class="lead">Most market apps give you a chart, a colour and a confident arrow — and leave you to guess why. Market Genius was built around the opposite idea: if software is going to say buy, sell or hold, it should show its working.</p>
+<p><a href="https://marketgenius546.netlify.app/">Open the live Market Genius site →</a></p>
+
+<h2>The problem</h2>
+<p>Anyone following stocks or crypto knows the routine. Prices move in one tab, headlines in another, sentiment somewhere else entirely. By the time you have pieced it together, the moment has passed — or worse, you act on a gut feeling dressed up as research.</p>
+<p>The gap is not data. Data is everywhere. The gap is a plain-English summary that pulls price, news and sentiment together, says what it thinks, and admits how sure it is.</p>
+
+<h2>What we built</h2>
+<p>Market Genius is an AI-powered financial signal platform for stocks and cryptocurrencies, live at <a href="https://marketgenius546.netlify.app/">marketgenius546.netlify.app</a>. From the repository, the build includes:</p>
+<ul>
+<li><strong>Real-time buy, sell or hold signals</strong> across a range of stock and crypto assets, refreshed as market data comes in.</li>
+<li><strong>An AI-generated summary with every signal</strong> — the context and reasoning behind the call, including market sentiment, not just the verdict.</li>
+<li><strong>On-demand ticker search</strong> — type in any stock or crypto ticker and get an analysis back with a signal and a confidence score, so a weak call looks weak.</li>
+<li><strong>Browser push notifications</strong> for new signals, so an alert reaches you even when the app is sitting in the background.</li>
+<li><strong>A “Connect to Phone” QR code</strong> for quick mobile access, because nobody watches markets only at a desk.</li>
+<li><strong>A clean, responsive interface</strong> that works on a phone screen as well as a desktop monitor.</li>
+</ul>
+<p>One honest note, as with every case study here: this is a software build, not financial advice, and we are not dressing it up with invented returns or user numbers. The point of the post is the engineering pattern — data in, AI summary out, alert delivered — because that pattern is useful well beyond trading.</p>
+
+<h2>The stack, and why</h2>
+<p>The front end is <strong>Next.js (App Router) with TypeScript</strong>, styled with <strong>Tailwind CSS and ShadCN UI</strong> components — a combination we reach for often at SYNC TECH because it ships fast and stays maintainable. The AI layer runs on <strong>Google Genkit</strong>, which structures the generative AI calls that turn market data, news and sentiment into those summaries. <strong>Firebase Cloud Messaging</strong> handles the push notifications, and the data comes from the <strong>Alpha Vantage API</strong> for stocks and the <strong>Crypto.com API</strong> for crypto. The site is deployed on <strong>Netlify</strong>.</p>
+<p>That same shape — a typed Next.js app, an AI workflow with guardrails, third-party data APIs, and notifications — is what sits behind a lot of practical business software. It is the cousin of the loyalty logic in yesterday's <a href="2026-12-26-blooming-flower-loyalty-case-study.html">Blooming Flower case study</a> and the token-gated access in <a href="2026-12-25-my-nci-web3-campus-case-study.html">My NCI Web3 Campus</a>, and the alerting idea is the same one we use for enquiry follow-up in our <a href="../crm/">SYNC CRM demo</a>: the right message, at the moment it matters, without someone watching a screen all day.</p>
+
+<h2>What it proved</h2>
+<p>Three lessons we now carry into FinTech and AI automation work for businesses in Dublin and across Ireland. First, <strong>explainability sells trust</strong>: a confidence score and a written summary turn a black box into something a user can question. Second, <strong>alerts beat dashboards</strong> — a dashboard only helps the person already looking at it, while a push notification reaches the person who is not. Third, <strong>data quality is the product</strong>: the AI summary is only as good as the market feed underneath it, so the integration work matters as much as the model.</p>
+<p>It also proved where the line sits. Software that summarises public market data is one thing; personalised investment advice is a regulated activity in Ireland. Any business building in this space needs that distinction clear from day one — in the product, the terms, and the marketing.</p>
+
+<h2>What we would do next</h2>
+<ul>
+<li>Watchlists with per-user alert thresholds, so people only hear about the assets they actually follow.</li>
+<li>A signal history view that shows past calls and what happened next — accountability built into the interface.</li>
+<li>Clearer source citations inside each AI summary, linking the reasoning back to the underlying data and headlines.</li>
+<li>Usage analytics and API cost controls, so the data feeds stay sustainable as traffic grows.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Is Market Genius financial advice?</h3>
+<p>No. It surfaces market data and AI-generated analysis with a confidence score. It is not personalised advice, and it does not tell any individual what they should buy or sell.</p>
+<h3>What does it cost to build something like this?</h3>
+<p>It depends on the data feeds and the alerting you need — market data APIs are usually the variable cost. We scope it honestly, start with a clickable demo, and keep the monthly running costs visible before you commit.</p>
+<h3>Can SYNC TECH build an AI dashboard or alert system for us?</h3>
+<p>Yes. <a href="https://www.synctech.ie">SYNC TECH Solutions</a> in Dublin builds FinTech dashboards, AI automation and data integrations for businesses in Ireland and further afield — elite tech, accessible price. See more on <a href="../work/">our Our Work page</a>, or try the <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper demo</a> to see the same care applied to hospitality.</p>
+
+<p>Tomorrow's case study continues the rotation through our builds. In the meantime, browse <a href="../work/">our live work</a> or start at <a href="https://www.synctech.ie">synctech.ie</a>.</p>
+<p><a href="./">← Back to SYNC Daily</a></p></article></main>
+<footer><div class="wrap"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><br>SYNC TECH Solutions · Dublin, Ireland · <a href="https://www.synctech.ie">www.synctech.ie</a><br>High-Impact Technology Solutions That Respect Your Budget.</div><p><a href="https://www.synctech.ie">SYNC TECH Solutions</a> · <a href="../crm/">CRM demo</a> · <a href="../work/">Our Work</a> · <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper</a></p></footer>
+</body></html>
