@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study: Job4You — paste a job description, get a resume tailored to it | SYNC Daily</title><meta name="description" content="How SYNC TECH Solutions built Job4You: an AI job-application assistant with Next.js, TypeScript, Google Genkit, Firebase Auth and Firestore, LaTeX resume tailoring and an embedded Overleaf PDF editor.">
+<link rel="canonical" href="https://sherazhussain546.github.io/synctech-daily/blog/2026-12-28-job4you-ai-resume-tailoring-case-study.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Case study: Job4You — paste a job description, get a resume tailored to it | SYNC Daily">
+<meta property="og:description" content="One generic resume sent everywhere rarely lands. Job4You keeps one master profile, then tailors the resume and cover letter to each job description — with the PDF compiled in the app.">
+<meta property="og:url" content="https://sherazhussain546.github.io/synctech-daily/blog/2026-12-28-job4you-ai-resume-tailoring-case-study.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<meta name="twitter:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Case study: Job4You — paste a job description, get a resume tailored to it","datePublished":"2026-12-28","author":{"@type":"Organization","name":"SYNC TECH Solutions"},"publisher":{"@type":"Organization","name":"SYNC TECH Solutions","logo":"https://sherazhussain546.github.io/synctech-daily/assets/logo.svg","url":"https://www.synctech.ie"},"mainEntityOfPage":"https://sherazhussain546.github.io/synctech-daily/blog/2026-12-28-job4you-ai-resume-tailoring-case-study.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Job4You?","acceptedAnswer":{"@type":"Answer","text":"An AI-powered job application assistant. You keep one master profile of your education, experience, projects, certifications and skills, paste in a job description, and it generates a tailored, ATS-friendly resume and cover letter in LaTeX that you can compile to PDF in the app."}},{"@type":"Question","name":"Does Job4You invent experience?","acceptedAnswer":{"@type":"Answer","text":"It is designed to tailor from your own profile, not to fabricate. The right way to use any AI tailoring tool is to check every line against your real experience before sending — keyword matching only helps when it is true."}},{"@type":"Question","name":"Can SYNC TECH build an AI document or recruitment tool in Ireland?","acceptedAnswer":{"@type":"Answer","text":"Yes. SYNC TECH Solutions in Dublin builds AI automation, document generation and dashboard products for businesses in Ireland and further afield, starting with a clickable demo."}}]}</script>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js"></script><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><span><small class="date">SYNC DAILY</small></span></a>
+<nav><a href="../">Home</a><a href="./">Blog</a><a href="../crm/">CRM</a><a href="../work/">Our Work</a><a href="https://www.synctech.ie">synctech.ie</a><button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark and light mode">☀ Light</button></nav>
+</div></header>
+<main class="wrap"><article class="article">
+<p class="eyebrow">28 December 2026 · Case Study · AI Automation · SaaS · Ireland</p>
+<h1>Case study: Job4You — paste a job description, get a resume tailored to it</h1>
+<p class="lead">Everyone gives the same advice — tailor your resume to every job — and almost nobody does it properly, because doing it by hand for the twentieth application is miserable. Job4You was built to make that tailoring the easy part.</p>
+<p><a href="https://github.com/SherazHussain546/Job4You">See the Job4You repository on GitHub →</a></p>
+
+<h2>The problem</h2>
+<p>A single generic resume sent everywhere has two problems. Recruiters skim it and cannot see the fit, and the applicant-tracking software many employers use looks for the language of the job description — skills, tools, responsibilities — and does not find it. So good candidates get filtered out before a human ever reads their name.</p>
+<p>The fix is well known: keep one honest master record of what you have actually done, then reshape it for each role. The problem is purely practical. Rewriting, reformatting and re-exporting a PDF for every application eats evenings, so people stop — and go back to the generic version.</p>
+
+<h2>What we built</h2>
+<p>Job4You is an AI-powered job application assistant (the in-app name in the repository README is ResumeCraft AI). From the code, the build includes:</p>
+<ul>
+<li><strong>A master profile editor</strong> — education, experience, projects, certifications and skills managed in one dashboard, so the source material is entered once and reused.</li>
+<li><strong>AI tailoring from a pasted job description</strong> — the app analyses your profile against the role and generates a custom-tailored resume and cover letter in professional LaTeX format, aimed at ATS readability.</li>
+<li><strong>A job-description validation step</strong> — one of the three AI flows checks the pasted description before tailoring, so garbage in does not quietly become garbage out. The other two flows handle the resume tailoring and the personalised cover letter.</li>
+<li><strong>PDF generation without leaving the app</strong> — an embedded Overleaf editor compiles the LaTeX into a polished, downloadable PDF.</li>
+<li><strong>Sign-in that does not block trying it</strong> — Google, email, or anonymous exploration, backed by Firebase Authentication.</li>
+<li><strong>A community job board</strong> alongside the dashboard, jobs, about and how-it-works pages, stored in Firestore.</li>
+</ul>
+<p>One honest note, as with every case study here: we are not dressing this up with invented user numbers or success rates. The value of the post is the engineering pattern — structured profile in, AI document generation out, polished PDF at the end — because that pattern shows up in far more businesses than job hunting.</p>
+<p>And a line we hold in our own work: tailoring means surfacing the experience you genuinely have in the language of the role. It does not mean inventing experience. Any AI tool that pads a resume is building a problem for the interview, not solving one.</p>
+
+<h2>The stack, and why</h2>
+<p>The app is <strong>Next.js 15 with React 18 and TypeScript</strong>, styled with <strong>Tailwind CSS</strong> and Radix-based components, with React Hook Form and Zod handling the profile forms and validation — the unglamorous part that decides whether a dashboard feels solid. The AI layer is structured as named flows on <strong>Google Genkit</strong> with the Google AI plugin, behind a unified AI service, so each job — validate, tailor, write the cover letter — is a separate, testable step rather than one giant prompt. <strong>Firebase</strong> provides authentication, the Firestore database (with security rules in the repo) and App Hosting.</p>
+<p>That shape — typed Next.js app, form-heavy dashboard, AI flows with guardrails, Firebase backend — is the same family as yesterday's <a href="2026-12-27-market-genius-ai-signals-case-study.html">Market Genius case study</a>, and the profile-and-pipeline thinking carries straight into our <a href="../crm/">SYNC CRM demo</a>. Swap "candidate profile" for "customer record" and "tailored resume" for "tailored proposal", and you have the document automation a lot of Irish service businesses actually need.</p>
+
+<h2>What it proved</h2>
+<p>Three lessons we now carry into AI automation work for businesses in Dublin and across Ireland. First, <strong>structure before AI</strong>: the tailoring only works because the profile is structured data — education, projects, skills — not a blob of text. Second, <strong>split the AI into steps</strong>: validating the input, then tailoring, then writing the letter gives you places to check quality that a single prompt never does. Third, <strong>finish the last mile</strong>: an embedded PDF editor sounds like a detail, but "download the finished document" is the moment the tool becomes useful instead of interesting.</p>
+
+<h2>What we would do next</h2>
+<ul>
+<li>An application tracker tying each tailored resume to the role, company and date it was sent — so you always know which version went where.</li>
+<li>A side-by-side diff showing what the AI changed and why, so checking its work takes seconds.</li>
+<li>Template choices beyond the current LaTeX layout, with the same ATS-safe structure underneath.</li>
+<li>Usage analytics and AI cost controls, so the generation stays sustainable as volume grows.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Is an AI-tailored resume honest?</h3>
+<p>It is when it reshapes your real experience to match a role's language. It stops being honest if it adds skills or jobs you do not have — which is why the profile-first design matters, and why every generated line still deserves a human read before sending.</p>
+<h3>What does it cost to build something like this?</h3>
+<p>It depends on the document types, the AI steps and the accounts system you need. We scope it honestly, start with a clickable demo, and keep the monthly running costs visible before you commit.</p>
+<h3>Can SYNC TECH build an AI dashboard or document tool for us?</h3>
+<p>Yes. <a href="https://www.synctech.ie">SYNC TECH Solutions</a> in Dublin builds AI automation, SaaS dashboards and document-generation tools for businesses in Ireland and further afield — elite tech, accessible price. See more on <a href="../work/">our Our Work page</a>, or try the <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper demo</a> to see the same care applied to hospitality.</p>
+
+<p>Tomorrow's case study continues the rotation through our builds. In the meantime, browse <a href="../work/">our live work</a> or start at <a href="https://www.synctech.ie">synctech.ie</a>.</p>
+<p><a href="./">← Back to SYNC Daily</a></p></article></main>
+<footer><div class="wrap"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><br>SYNC TECH Solutions · Dublin, Ireland · <a href="https://www.synctech.ie">www.synctech.ie</a><br>High-Impact Technology Solutions That Respect Your Budget.</div><p><a href="https://www.synctech.ie">SYNC TECH Solutions</a> · <a href="../crm/">CRM demo</a> · <a href="../work/">Our Work</a> · · <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper</a></p></footer>
+</body></html>

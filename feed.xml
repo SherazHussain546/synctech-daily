@@ -4,6 +4,11 @@
 <link>https://sherazhussain546.github.io/synctech-daily/</link>
 <description>Daily practical tech notes for businesses in Dublin and across Ireland.</description>
 <language>en-ie</language>
+<item><title>Case study: Job4You — paste a job description, get a resume tailored to it</title>
+<link>https://sherazhussain546.github.io/synctech-daily/blog/2026-12-28-job4you-ai-resume-tailoring-case-study.html</link>
+<guid>https://sherazhussain546.github.io/synctech-daily/blog/2026-12-28-job4you-ai-resume-tailoring-case-study.html</guid>
+<pubDate>Mon, 28 Dec 2026 10:00:00 +0000</pubDate>
+<description>How SYNC TECH Solutions built Job4You: an AI job-application assistant with Next.js, TypeScript, Google Genkit, Firebase Auth and Firestore, LaTeX resume tailoring and an embedded Overleaf PDF editor.</description></item>
 <item><title>Ireland put AI on its national risk list — what Dublin businesses should actually do</title>
 <link>https://sherazhussain546.github.io/synctech-daily/blog/2026-12-27-ireland-national-risk-assessment-ai-jobs-what-businesses-should-do.html</link>
 <guid>https://sherazhussain546.github.io/synctech-daily/blog/2026-12-27-ireland-national-risk-assessment-ai-jobs-what-businesses-should-do.html</guid>
