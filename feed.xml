@@ -4,6 +4,16 @@
 <link>https://sherazhussain546.github.io/synctech-daily/</link>
 <description>Daily practical tech notes for businesses in Dublin and across Ireland.</description>
 <language>en-ie</language>
+<item><title>Why a screenshot of an age tick proves nothing</title>
+<link>https://sherazhussain546.github.io/synctech-daily/blog/2026-12-29-why-a-screenshot-of-an-age-tick-proves-nothing.html</link>
+<guid>https://sherazhussain546.github.io/synctech-daily/blog/2026-12-29-why-a-screenshot-of-an-age-tick-proves-nothing.html</guid>
+<pubDate>Tue, 29 Dec 2026 11:00:00 +0000</pubDate>
+<description>A screenshot of a green tick can be shared with anyone. A fresh one-time code that expires in seconds cannot. How live age verification actually works for Irish shops and online sellers.</description></item>
+<item><title>Case study: SYNC TECH POS — a till that keeps selling when the Wi-Fi drops</title>
+<link>https://sherazhussain546.github.io/synctech-daily/blog/2026-12-29-sync-tech-pos-offline-till-case-study.html</link>
+<guid>https://sherazhussain546.github.io/synctech-daily/blog/2026-12-29-sync-tech-pos-offline-till-case-study.html</guid>
+<pubDate>Tue, 29 Dec 2026 10:00:00 +0000</pubDate>
+<description>How SYNC TECH Solutions built its own point-of-sale app: React and Electron desktop till, Firebase Firestore, offline sale queue with sync, staff lock screen, inventory, receipts and refunds, and built-in customer loyalty.</description></item>
 <item><title>Amazon.ie now lets shoppers pay in instalments — what Irish online sellers should do next</title>
 <link>https://sherazhussain546.github.io/synctech-daily/blog/2026-12-28-amazon-ie-openbank-pay-instalments-what-irish-sellers-should-do.html</link>
 <guid>https://sherazhussain546.github.io/synctech-daily/blog/2026-12-28-amazon-ie-openbank-pay-instalments-what-irish-sellers-should-do.html</guid>

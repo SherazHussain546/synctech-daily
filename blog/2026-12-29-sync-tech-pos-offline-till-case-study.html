@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study: SYNC TECH POS — a till that keeps selling when the Wi-Fi drops | SYNC Daily</title><meta name="description" content="How SYNC TECH Solutions built its own point-of-sale app: React and Electron desktop till, Firebase Firestore data model, offline sale queue with sync, staff lock screen, inventory, receipts and refunds, and a built-in customer CRM.">
+<link rel="canonical" href="https://sherazhussain546.github.io/synctech-daily/blog/2026-12-29-sync-tech-pos-offline-till-case-study.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Case study: SYNC TECH POS — a till that keeps selling when the Wi-Fi drops | SYNC Daily">
+<meta property="og:description" content="Most small-shop tills assume the internet behaves. Ours assumes it will not: sales queue offline and sync when the connection returns, with inventory, receipts, refunds and customers in one desktop app.">
+<meta property="og:url" content="https://sherazhussain546.github.io/synctech-daily/blog/2026-12-29-sync-tech-pos-offline-till-case-study.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<meta name="twitter:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Case study: SYNC TECH POS — a till that keeps selling when the Wi-Fi drops","datePublished":"2026-12-29","author":{"@type":"Organization","name":"SYNC TECH Solutions"},"publisher":{"@type":"Organization","name":"SYNC TECH Solutions","logo":"https://sherazhussain546.github.io/synctech-daily/assets/logo.svg","url":"https://www.synctech.ie"},"mainEntityOfPage":"https://sherazhussain546.github.io/synctech-daily/blog/2026-12-29-sync-tech-pos-offline-till-case-study.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is SYNC TECH POS?","acceptedAnswer":{"@type":"Answer","text":"A point-of-sale application built by SYNC TECH Solutions in Dublin: a desktop till with checkout, receipts and refunds, inventory, a customer list with loyalty points, a sales dashboard, staff lock screen and settings, designed to keep recording sales offline and sync them when the connection returns."}},{"@type":"Question","name":"Why does a till need to work offline?","acceptedAnswer":{"@type":"Answer","text":"Because shop Wi-Fi and broadband drop at the worst moments — usually with a queue at the counter. If the till cannot record a sale until the internet returns, staff fall back to paper and the stock and sales records never quite recover. Queuing sales locally and syncing later keeps the queue moving and the records straight."}},{"@type":"Question","name":"Can SYNC TECH build a POS or retail system in Ireland?","acceptedAnswer":{"@type":"Answer","text":"Yes. SYNC TECH Solutions in Dublin builds retail and hospitality software — tills, booking, ordering and customer systems — for businesses in Ireland and further afield, starting with a clickable demo."}}]}</script>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js"></script><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><span><small class="date">SYNC DAILY</small></span></a>
+<nav><a href="../">Home</a><a href="./">Blog</a><a href="../crm/">CRM</a><a href="../work/">Our Work</a><a href="https://www.synctech.ie">synctech.ie</a><button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark and light mode">☀ Light</button></nav>
+</div></header>
+<main class="wrap"><article class="article">
+<p class="eyebrow">29 December 2026 · Case Study · Retail Tech · POS · Ireland</p>
+<h1>Case study: SYNC TECH POS — a till that keeps selling when the Wi-Fi drops</h1>
+<p class="lead">Ask anyone who has worked a shop counter what breaks first on a busy Saturday, and it is rarely the card machine. It is the Wi-Fi. So when we built our own point-of-sale app, we started from the failure case: the connection is gone, there is a queue, and the till still has to sell.</p>
+
+<h2>The problem</h2>
+<p>A lot of small-shop software is really a website wearing a till costume. That is fine right up until the broadband blinks — then checkout stalls, staff reach for a notebook, and by closing time nobody can say exactly what sold, what is left in stock, or which customer earned what. The records get rebuilt from memory, and memory is not a database.</p>
+<p>The other problem is sprawl. Sales in one app, stock in a spreadsheet, customers in someone's phone contacts, loyalty on a paper card. Every handover between those is a chance for the numbers to disagree. A small shop does not need five systems; it needs one that covers the counter properly.</p>
+
+<h2>What we built</h2>
+<p>SYNC TECH POS is a desktop till application — the build in our repository is version 1.3.0, packaged as a Windows installer — with the whole counter in one window:</p>
+<ul>
+<li><strong>Checkout</strong> as the home screen, because that is where staff live. One click from the sidebar, no menus to dig through with a customer waiting.</li>
+<li><strong>Offline-first selling</strong> — the header always shows the connection state. Online, it shows sales syncing; offline, it shows how many sales are queued. Sales taken offline are stored with a "queued" status and sync when the connection returns, instead of blocking the queue at the counter.</li>
+<li><strong>Receipts and refunds</strong> as their own section, so a return is handled from the actual transaction history rather than from a customer's memory of what they paid.</li>
+<li><strong>Inventory</strong> with stock levels and a low-stock threshold per item, so "we are out" is something the system warns about before the shelf is empty.</li>
+<li><strong>Customers with loyalty built in</strong> — each customer record carries total spend and loyalty points alongside contact details, so repeat business is visible at the till, not in a separate app. It is the same thinking behind our <a href="../crm/">SYNC CRM demo</a>.</li>
+<li><strong>A staff lock screen with roles</strong> — the terminal locks to the signed-in staff member, and what each person can open depends on their permissions: inventory and customers can be restricted, settings are admin-only. On a shared till, that is the difference between a tool and a liability.</li>
+<li><strong>A dashboard and settings</strong> for the owner — including, honestly, a "simulate offline" switch we use to test the failure case on purpose rather than discovering it on a Saturday.</li>
+</ul>
+<p>As with every case study here, no invented numbers: we are not claiming a chain of shops runs on this. The point is the engineering pattern — a till designed around the bad day, not the good one — because that is the part most retail software gets wrong.</p>
+
+<h2>The stack, and why</h2>
+<p>The app is <strong>React 19 built with Vite</strong>, styled with <strong>Tailwind CSS</strong> and Lucide icons, with <strong>TanStack Query</strong> handling data fetching and caching. It is packaged as a real desktop application with <strong>Electron</strong> and electron-builder — a proper Windows installer with auto-update support — because a till should be an app on the counter machine, not a browser tab someone can accidentally close mid-sale.</p>
+<p>Behind it, <strong>Firebase Firestore</strong> holds four collections that mirror how a shop actually thinks: <em>customers</em> (contact details, total spend, loyalty points), <em>products</em> (title, category, base price), <em>inventory</em> (SKU, stock level, low-stock threshold, last restocked) and <em>sales</em> (items, quantities, unit prices, tax, payment method, and that all-important status — completed or queued). The inventory schema is also designed to feed stock-velocity analysis later, so reorder suggestions can be added without rebuilding the data model.</p>
+<p>That shape — fast local app, cloud database, explicit sync states — is the same family as our <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper restaurant platform</a>: the customer-facing side can be a phone menu or a counter till, but underneath it is products, orders, customers and loyalty in one place. Yesterday's <a href="2026-12-28-job4you-ai-resume-tailoring-case-study.html">Job4You case study</a> showed the AI-document side of the same toolbox.</p>
+
+<h2>What it proved</h2>
+<p>Three lessons we now carry into retail and hospitality work for businesses in Dublin and across Ireland. First, <strong>design for the dropped connection</strong>: if selling depends on the internet, the internet becomes your single point of failure — queue locally, sync honestly, and always show staff which state they are in. Second, <strong>permissions are a feature, not admin</strong>: a shared till where everyone can open everything will eventually cause a problem nobody can trace. Third, <strong>one data model beats five apps</strong>: when the sale, the stock level and the loyalty points update from the same record, the end-of-day numbers agree with each other.</p>
+
+<h2>What we would do next</h2>
+<ul>
+<li>Barcode-scanner and receipt-printer support as first-class hardware, tested with the devices Irish shops actually have on counters.</li>
+<li>Card-payment integration so the payment and the sale record are one action, not two.</li>
+<li>Reorder suggestions from the stock-velocity data the schema already anticipates — "this sells out every Friday" as a prompt, not a surprise.</li>
+<li>Multi-till and multi-store sync, so a second counter or a second location shares the same stock and customer records.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Does the till really keep working without internet?</h3>
+<p>That is the design: sales are recorded locally with a queued status and sync to the cloud database when the connection returns, with the queue count visible in the header so staff always know where they stand. Card payments still need their own connection — that part is between the shop and its payment provider.</p>
+<h3>What does a system like this cost?</h3>
+<p>It depends on the hardware you already have, the payment setup and whether you need one till or several. We scope it honestly, start with a clickable demo, and keep the monthly running costs visible before you commit.</p>
+<h3>Can SYNC TECH build a POS or retail system for us?</h3>
+<p>Yes. <a href="https://www.synctech.ie">SYNC TECH Solutions</a> in Dublin builds tills, ordering, booking and customer systems for retail and hospitality businesses in Ireland and further afield — elite tech, accessible price. See more on <a href="../work/">our Our Work page</a>, or try the <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper demo</a> to see the hospitality side.</p>
+
+<p>Tomorrow's case study continues the rotation through our builds. In the meantime, browse <a href="../work/">our live work</a> or start at <a href="https://www.synctech.ie">synctech.ie</a>.</p>
+<p><a href="./">← Back to SYNC Daily</a></p></article></main>
+<footer><div class="wrap"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><br>SYNC TECH Solutions · Dublin, Ireland · <a href="https://www.synctech.ie">www.synctech.ie</a><br>High-Impact Technology Solutions That Respect Your Budget.</div><p><a href="https://www.synctech.ie">SYNC TECH Solutions</a> · <a href="../crm/">CRM demo</a> · <a href="../work/">Our Work</a> · · <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper</a></p></footer>
+</body></html>
