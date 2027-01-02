@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study: ChattyAI — a ChatGPT-style assistant with voice, screen share and memory | SYNC Daily</title><meta name="description" content="How SYNC TECH Solutions built ChattyAI: a conversational AI assistant with React, TypeScript, Express, Google Gemini and Firebase — voice interaction, screen-sharing analysis, chat history and guest or Google sign-in.">
+<link rel="canonical" href="https://sherazhussain546.github.io/synctech-daily/blog/2027-01-02-chattyai-ai-assistant-case-study.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Case study: ChattyAI — a ChatGPT-style assistant with voice, screen share and memory | SYNC Daily">
+<meta property="og:description" content="Typing is only one way to talk to AI. ChattyAI adds voice, screen context and saved conversations — and handles the unglamorous parts: quotas, fallbacks and sign-in.">
+<meta property="og:url" content="https://sherazhussain546.github.io/synctech-daily/blog/2027-01-02-chattyai-ai-assistant-case-study.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<meta name="twitter:image" content="https://sherazhussain546.github.io/synctech-daily/assets/logo.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Case study: ChattyAI — a ChatGPT-style assistant with voice, screen share and memory","datePublished":"2027-01-02","author":{"@type":"Organization","name":"SYNC TECH Solutions"},"publisher":{"@type":"Organization","name":"SYNC TECH Solutions","logo":"https://sherazhussain546.github.io/synctech-daily/assets/logo.svg","url":"https://www.synctech.ie"},"mainEntityOfPage":"https://sherazhussain546.github.io/synctech-daily/blog/2027-01-02-chattyai-ai-assistant-case-study.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is ChattyAI?","acceptedAnswer":{"@type":"Answer","text":"A conversational AI assistant built by SYNC TECH Solutions with React, TypeScript, Express, Google Gemini and Firebase. It supports typed chat, voice interaction, screen-sharing analysis, saved chat history, and sign-in with Google or as a guest."}},{"@type":"Question","name":"Why build a custom AI assistant instead of using an off-the-shelf chatbot?","acceptedAnswer":{"@type":"Answer","text":"A custom assistant can be shaped around your own customers, tone, data and workflows — and you control sign-in, history, quotas and what happens when the AI provider is busy. Off-the-shelf tools are faster to start; custom builds fit better when the assistant is part of your product."}},{"@type":"Question","name":"Can SYNC TECH build an AI assistant or chatbot in Ireland?","acceptedAnswer":{"@type":"Answer","text":"Yes. SYNC TECH Solutions in Dublin builds AI assistants, chatbots and automation for businesses in Ireland and further afield, starting with a clickable demo."}}]}</script>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js"></script><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><span><small class="date">SYNC DAILY</small></span></a>
+<nav><a href="../">Home</a><a href="./">Blog</a><a href="../crm/">CRM</a><a href="../work/">Our Work</a><a href="https://www.synctech.ie">synctech.ie</a><button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark and light mode">☀ Light</button></nav>
+</div></header>
+<main class="wrap"><article class="article">
+<p class="eyebrow">2 January 2027 · Case Study · AI Assistant · SaaS · Ireland</p>
+<h1>Case study: ChattyAI — a ChatGPT-style assistant with voice, screen share and memory</h1>
+<p class="lead">Most business chatbots fail in the same quiet way: a little bubble in the corner, three canned answers, and a customer who gives up and rings you anyway. ChattyAI was our answer to a better question — what does an assistant feel like when it can listen, look at your screen, and remember the conversation?</p>
+
+<h2>The problem</h2>
+<p>Typing is only one way people ask for help. Someone mid-task wants to talk while their hands are busy. Someone staring at an error message wants to show it, not describe it. And anyone who has used a chat tool for real work knows the frustration of starting over because yesterday's conversation vanished.</p>
+<p>There is a second, less visible problem. Wiring an app to a large AI model is the easy demo. The real product is everything around it: who is signed in, whose chats are whose, what happens when the provider's quota runs out at 2 p.m. on a busy day, and whether the model name you coded against still exists next quarter. Businesses in Dublin and across Ireland do not need another demo. They need those edges handled.</p>
+
+<h2>What we built</h2>
+<p>ChattyAI is a full conversational AI application — closer to a ChatGPT-style assistant than a website widget. From the project itself:</p>
+<ul>
+<li><strong>Context-aware chat</strong> powered by Google's Gemini models, with conversation history passed back into each request so follow-up questions actually follow up.</li>
+<li><strong>Voice interaction</strong> — speech recognition to ask, speech synthesis to hear the answer — for the moments typing is the obstacle.</li>
+<li><strong>Screen-sharing analysis</strong>, so the assistant can respond to what is on your screen instead of making you copy-paste your problem into a box. Image-based questions run through a vision model on the server.</li>
+<li><strong>Saved chat sessions</strong> with titles taken from your first message, so conversations can be reopened rather than reconstructed.</li>
+<li><strong>Sign-in that does not block the door</strong>: Google sign-in through Firebase Authentication, or continue as a guest. Preferences such as voice and avatar settings are stored per user.</li>
+<li><strong>A responsive interface with dark and light mode</strong>, built to work on desktop, tablet and mobile — and the project carries Capacitor configuration, so the same web app can be wrapped for Android and iOS.</li>
+</ul>
+<p>As with every case study here, no invented numbers: we are not claiming user counts or engagement figures. The point is the build pattern — and the failure handling most demos skip.</p>
+
+<h2>The stack, and why</h2>
+<p>The front end is <strong>React 18 with TypeScript and Vite</strong>, styled with <strong>Tailwind CSS</strong> and Radix-based components. The server is <strong>Node.js with Express</strong>, and it matters that the AI calls live there: API keys stay on the server, and the browser never talks to the model provider directly.</p>
+<p>The Gemini integration is where the engineering shows. The server code names a primary text model and a vision model, each with a <strong>fallback model</strong> behind it, because — as the code itself notes — model names change as providers update their APIs. It also translates provider errors into answers a person can act on: quota exceeded, access denied, invalid request, each explained plainly instead of a raw error code. Anyone who has watched a chatbot die silently during a quota limit will recognise why that matters.</p>
+<p><strong>Firebase</strong> handles authentication and the Firestore database for chat history, with security rules in the project so users can only read and change their own chats. Shared Zod schemas keep the client and server honest about the shape of users, messages and preferences. It is the same Firebase backbone behind our <a href="2026-12-28-job4you-ai-resume-tailoring-case-study.html">Job4You</a> and <a href="2027-01-01-aptly-dressed-ai-fashion-affiliate-case-study.html">APTLY DRESSED</a> builds, pointed at a different problem: there, AI tailors and recommends; here, AI converses.</p>
+
+<h2>What it proved</h2>
+<p>Three lessons we carry into AI assistant work for businesses in Ireland and beyond. First, <strong>the interface is the product</strong>: voice and screen context are not gimmicks, they are how people actually ask for help when they are stuck. Second, <strong>plan for the provider to say no</strong> — quotas, renamed models and rejected requests are normal operating conditions, and a good assistant degrades gracefully instead of breaking. Third, <strong>memory creates trust</strong>: saved sessions and per-user preferences turn a novelty chat into a tool people return to, which is exactly the difference between a demo and a service.</p>
+
+<h2>What we would do next</h2>
+<ul>
+<li>Ground answers in a business's own documents and help pages, so the assistant answers from your knowledge, not just the model's.</li>
+<li>Human handover: when the assistant is unsure, pass the full conversation to a person instead of making the customer repeat themselves.</li>
+<li>Usage dashboards and per-user limits, so AI costs are predictable before the invoice arrives.</li>
+<li>An embeddable version for existing websites, so a shop or clinic can add the assistant without rebuilding its site.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Why not just use an off-the-shelf chatbot?</h3>
+<p>Off-the-shelf tools are a fine starting point. A custom assistant earns its keep when the conversation is part of your product: your tone, your data, your sign-in, your rules for what happens when the AI cannot help. ChattyAI shows that pattern end to end.</p>
+<h3>Is customer chat data kept private?</h3>
+<p>In this build, chats belong to the signed-in user, protected by Firebase security rules that restrict access to the owner. For any business deployment we scope data retention, GDPR responsibilities and provider terms up front — before launch, not after.</p>
+<h3>Can SYNC TECH build an AI assistant for us?</h3>
+<p>Yes. <a href="https://www.synctech.ie">SYNC TECH Solutions</a> in Dublin builds AI assistants, chatbots and automation for businesses in Ireland and further afield — elite tech, accessible price. See more on <a href="../work/">our Our Work page</a>, or try the <a href="../crm/">SYNC CRM demo</a> for the customer-management side.</p>
+
+<p>Tomorrow's case study continues the rotation through our builds. In the meantime, browse <a href="../work/">our live work</a> or start at <a href="https://www.synctech.ie">synctech.ie</a>.</p>
+<p><a href="./">← Back to SYNC Daily</a></p></article></main>
+<footer><div class="wrap"><img src="../assets/logo.svg" alt="SYNC TECH Solutions logo"><br>SYNC TECH Solutions · Dublin, Ireland · <a href="https://www.synctech.ie">www.synctech.ie</a><br>High-Impact Technology Solutions That Respect Your Budget.</div><p><a href="https://www.synctech.ie">SYNC TECH Solutions</a> · <a href="../crm/">CRM demo</a> · <a href="../work/">Our Work</a> · · <a href="https://sherazhussain546.github.io/samples/restaurant-qr-menu-platform/">Scan &amp; Supper</a></p></footer>
+</body></html>
